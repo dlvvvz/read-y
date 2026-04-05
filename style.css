@@ -1,0 +1,67 @@
+:root{
+    --brand-color: #2FFF00;
+
+    --border-width:2px;
+}
+*{
+    padding: 0;
+    margin: 0;
+    a{
+        text-decoration: none;
+        color: var(--brand-color);
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+}
+body{
+    height: 100dvh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+
+}
+main{
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    >*{
+        padding: 7px;
+        &:not(:last-child){
+            border: var(--border-width) solid black;
+            border-width: 0 var(--border-width) var(--border-width) var(--border-width);
+        }
+    }
+}
+@media screen and (width <= 500px) {
+    main{
+        footer{
+                border-width: var(--border-width) 0 0 0 !important;
+        }
+        
+        >*{
+            border-radius: 0 !important;
+            &:not(:last-child){
+            border-width: 0 0 var(--border-width) 0 !important;
+            }
+        }
+    }
+}
+article{
+    flex: 1;
+    overflow-y: scroll;
+    border-radius: 0 0 7px 7px;
+    scrollbar-color: black transparent;
+    scrollbar-width: thin;
+    border: 2px solid black;
+    border-width: 0 var(--border-width) var(--border-width) var(--border-width);
+}
+footer{
+    margin-top: 10px;
+    border-radius: 7px 7px 0 0 ;
+    border: 2px solid black;
+    border-width: var(--border-width) var(--border-width) 0 var(--border-width);
+}
+.avatar{
+    width: 1rem;
+}
