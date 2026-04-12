@@ -21,7 +21,13 @@ body{
     justify-content: center;
 
 }
-main{
+button,input{
+    padding: 6px;
+    font-size: 16px;
+    border: var(--border-width) solid black;
+    border-radius:7px ;
+}
+main.article{
     display: flex;
     flex-direction: column;
     width: 500px;
@@ -48,6 +54,7 @@ main{
     }
 }
 article{
+    position: relative;
     flex: 1;
     overflow-y: scroll;
     border-radius: 0 0 7px 7px;
@@ -57,6 +64,9 @@ article{
     border-width: 0 var(--border-width) var(--border-width) var(--border-width);
 }
 footer{
+    display: flex;
+    justify-content: center;
+    gap: 5px;
     margin-top: 10px;
     border-radius: 7px 7px 0 0 ;
     border: 2px solid black;
@@ -64,4 +74,65 @@ footer{
 }
 .avatar{
     width: 1rem;
+}
+.slug{
+    font-weight: 100;
+}
+.article-header{
+    display: flex;
+    flex-direction: column;
+}
+.article-buttons{
+    overflow: hidden;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    border: var(--border-width) solid black;
+    border-radius: 7px;
+    top: 5px;
+    right: 5px         ;
+    box-sizing:initial;
+    *{
+        border-radius: 0;
+        border: none;
+        aspect-ratio: 1/1;
+        display: grid;
+    }
+}
+.report{
+    transition: color 0.2s;
+
+    &:hover{
+        color: red;
+    }
+}
+.centred{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.not-found-text{
+    font-size: 10rem;
+}
+.inv-input{
+    border: none;
+    outline: none;
+    width: 600px;
+    text-align: center;
+}
+.group{
+    border-radius: 0;
+    flex-grow: 1;
+    *{
+        border-width: var(--border-width) 0 var(--border-width) var(--border-width);
+    }
+    *:last-child{
+        border-radius: 0 7px 7px 0;
+        border-width: var(--border-width);
+    }
+    *:first-child{
+        border-radius: 7px 0 0 7px;
+    }
+    display: flex;
 }
